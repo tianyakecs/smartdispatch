@@ -113,7 +113,7 @@
       <h1>今天，一张工单怎样被派出去</h1>
       <p>中国移动湖南公司长沙分公司｜工单智派课题｜现状用户旅程地图</p>
     </div>
-    <div class="version"><strong>工作稿 v0.1</strong><span>用于跟班访谈与共同校正</span></div>
+    <div class="version"><strong>工作稿 v0.2</strong><span>用于跟班访谈与共同校正</span></div>
   </div>
 </header>
 <main>
@@ -122,17 +122,17 @@
       <div class="eyebrow">场景与边界</div>
       <h2>当班期间，在现有浏览器版工单系统内分派新到工单</h2>
       <p><strong>起点：</strong>发现待分派工单</p>
-      <p><strong>终点：</strong>提交分派；之后是否复核、退回或改派待访谈</p>
+      <p><strong>终点：</strong>提交分派，并由管理员复核；异常工单退回或改派</p>
     </article>
-    <article class="brief-block assumed">
-      <div class="eyebrow">主角色｜待确认</div>
-      <h2>台室值班人员</h2>
-      <p><strong>次要角色：</strong>班组工单管理员</p>
-      <p>两者是同一操作人，还是分工协作，当前先按一条主旅程绘制。</p>
+    <article class="brief-block">
+      <div class="eyebrow">角色分工｜已确认</div>
+      <h2>值班人员主派，管理员复核兜底</h2>
+      <p><strong>主角色：</strong>台室值班人员</p>
+      <p><strong>支持角色：</strong>班组工单管理员，负责复核、退回改派或异常兜底。</p>
     </article>
     <article class="brief-block">
       <div class="eyebrow">这张地图回答什么</div>
-      <h2>时间花在哪，判断难在哪，经验为何留不下来</h2>
+      <h2>高峰如何积压，阅读为何耗神，经验为何留不下来</h2>
       <p>只还原现状。自动识别、规则推荐等未来方案单独放在“改进机会”层。</p>
     </article>
   </section>
@@ -158,39 +158,39 @@
       <div class="cell stage"><button class="stage-button" data-stage="1"><span class="stage-kicker">理解</span><span class="stage-name">阅读与识别</span><span class="stage-goal">读懂描述，提取分派线索</span></button></div>
       <div class="cell stage"><button class="stage-button" data-stage="2"><span class="stage-kicker">决策</span><span class="stage-name">判断归属</span><span class="stage-goal">选对责任专业与责任人</span></button></div>
       <div class="cell stage"><button class="stage-button" data-stage="3"><span class="stage-kicker">执行</span><span class="stage-name">填写与提交</span><span class="stage-goal">准确填完字段并完成派单</span></button></div>
-      <div class="cell stage"><button class="stage-button" data-stage="4"><span class="stage-kicker">闭环</span><span class="stage-name">复核与追溯</span><span class="stage-goal">确认结果，并能解释分派依据</span></button></div>
+      <div class="cell stage"><button class="stage-button" data-stage="4"><span class="stage-kicker">闭环</span><span class="stage-name">复核与改派</span><span class="stage-goal">管理员复核，异常工单退回或改派</span></button></div>
 
       <div class="cell row-label">关键行为<small>用户实际做什么</small></div>
       <div class="cell" data-kind="fact"><ul><li>登录并查看待分派列表</li><li>面对每日新到工单，逐条处理</li></ul></div>
       <div class="cell" data-kind="fact"><ul><li>逐条打开工单详情</li><li>阅读描述，识别专业、系统、责任人等线索</li></ul></div>
-      <div class="cell" data-kind="fact"><ul><li>根据个人经验判断归属专业、系统与责任人</li><li>对同类工单作出口径选择</li></ul></div>
+      <div class="cell" data-kind="fact"><ul><li>按地点归属派到对应辖区</li><li>按问题类型派给对应责任人</li></ul></div>
       <div class="cell" data-kind="fact"><ul><li>手工填写派单字段</li><li>在浏览器页面逐条提交</li></ul></div>
-      <div class="cell assume" data-kind="assumption"><p><span class="tag amber">待访谈</span>提交前可能自查，提交后可能查看结果；是否复核、退回、改派尚不明确。</p></div>
+      <div class="cell" data-kind="fact"><ul><li>提交后由管理员复核</li><li>不符合要求的工单退回或改派</li></ul></div>
 
       <div class="cell row-label">触点与协作<small>在哪里、借助什么</small></div>
       <div class="cell" data-kind="fact"><p>浏览器工单系统</p><p class="sub-assume"><span class="tag amber">待访谈</span>待分派列表名称待截图确认</p></div>
       <div class="cell" data-kind="fact"><p>工单详情及描述内容</p><p class="sub-assume"><span class="tag amber">待访谈</span>具体页面结构待截图确认</p></div>
-      <div class="cell assume" data-kind="assumption"><p><span class="tag amber">待访谈</span>个人经验之外，是否查询历史工单、询问同事或查看班组约定？</p></div>
+      <div class="cell" data-kind="fact"><p>地点归属与辖区、问题类型与责任人的对应规则</p><p class="sub-assume"><span class="tag amber">待访谈</span>规则是否成文、由谁维护</p></div>
       <div class="cell" data-kind="fact"><p>派单字段与提交操作</p><p class="sub-assume"><span class="tag amber">待访谈</span>必填字段、校验规则待确认</p></div>
-      <div class="cell assume" data-kind="assumption"><p><span class="tag amber">待访谈</span>提交结果、已分派列表、退回或改派入口是否存在？</p></div>
+      <div class="cell" data-kind="fact"><p>管理员复核、退回或改派</p><p class="sub-assume"><span class="tag amber">待访谈</span>具体操作入口待截图确认</p></div>
 
       <div class="cell row-label">想法与疑问<small>全部为定性假设</small></div>
       <div class="cell assume" data-kind="assumption"><p>“现在积了多少？哪些更急？高峰会不会继续来？”</p></div>
       <div class="cell assume" data-kind="assumption"><p>“这段描述指哪个系统？属于哪类故障？”</p></div>
-      <div class="cell assume" data-kind="assumption"><p>“上次类似的工单派给谁？我会不会派错？”</p></div>
+      <div class="cell assume" data-kind="assumption"><p>“这单属于哪个辖区？问题类型对应哪位责任人？”</p></div>
       <div class="cell assume" data-kind="assumption"><p>“字段有没有填错？同样的动作还要重复多少次？”</p></div>
-      <div class="cell assume" data-kind="assumption"><p>“为什么这样派？被退回或追问时怎么解释？”</p></div>
+      <div class="cell assume" data-kind="assumption"><p>“为什么被退回？应该改派到哪个辖区或责任人？”</p></div>
 
-      <div class="cell row-label">情绪曲线<small>工作假设，不是调研数据</small></div>
+      <div class="cell row-label">情绪曲线<small>一线反馈校正的定性曲线</small></div>
       <div class="cell emotion-wrap" data-kind="assumption">
-        <canvas id="emotionCanvas" aria-label="假设情绪曲线：发现工单后压力上升，判断归属时跌至谷底，填写提交略有缓解，复核追溯仍有担忧"></canvas>
+        <canvas id="emotionCanvas" aria-label="经用户反馈校正的假设情绪曲线：高峰积压使压力上升，阅读识别跌至谷底，判断归属有所缓解，填写提交仍有疲劳，复核改派阶段担心退回"></canvas>
         <div id="emotionTooltip"></div>
       </div>
 
       <div class="cell row-label">现状痛点<small>立项材料明确</small></div>
-      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">瓶颈</span>工单集中到达时，分派成为处理链条瓶颈。</p></div>
-      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">耗时</span>逐条阅读描述、判断并填写，单条耗时较长。</p></div>
-      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">口径</span>同类工单不同人结果不一致；依据无法复现，新人上手慢，历史经验未沉淀。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">最痛｜瓶颈</span>工单集中到达时，分派成为处理链条瓶颈。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">最痛｜耗时</span>逐条阅读描述、提取分派线索，单条耗时较长。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">口径</span>规则需人工识别和匹配；同类工单不同人结果不一致，依据难复现，新人上手慢。</p></div>
       <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">重复</span>逐条打开、填写、提交，机械重复且占用大量人力。</p></div>
       <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">追溯</span>判断依据散落在个人经验中，事后无法复现、难以追溯。</p></div>
 
@@ -204,23 +204,23 @@
       <div class="cell row-label">证据缺口<small>下一步要拿什么</small></div>
       <div class="cell evidence-cell" data-kind="assumption"><p>日均与峰值工单量、集中到达时段、当前投入人力。</p></div>
       <div class="cell evidence-cell" data-kind="assumption"><p>单条阅读耗时、典型工单描述、信息缺失的常见情形。</p></div>
-      <div class="cell evidence-cell" data-kind="assumption"><p>是否查历史或问同事、模糊工单比例、新人与熟手差异。</p></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>规则是否成文、覆盖率与维护人；规则未覆盖工单的处理方式。</p></div>
       <div class="cell evidence-cell" data-kind="assumption"><p>必填字段、单条填写耗时、页面结构、登录与自动化合规。</p></div>
-      <div class="cell evidence-cell" data-kind="assumption"><p>是否复核、退回、改派、交接；历史记录能否完整导出。</p></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>复核比例、退回改派原因与耗时；历史记录能否完整导出。</p></div>
     </div>
   </div>
 
-  <div class="method-note"><strong>读图提醒</strong><span>蓝色内容可由立项材料直接支撑；琥珀色是为了讨论而提出的工作假设；情绪曲线尤其不能当作调研结论。红色是现状痛点，青色是未来机会，两者不要混读。</span></div>
+  <div class="method-note"><strong>读图提醒</strong><span>蓝色内容可由立项材料或本轮一线反馈支撑；琥珀色仍是待访谈假设。情绪曲线已按反馈把谷底移到“阅读与识别”，但仍是定性表达，不是量化调研。红色是现状痛点，青色是未来机会，两者不要混读。</span></div>
 
   <section class="discussion" aria-label="访谈与讨论区">
     <article class="panel">
       <h2>下一轮访谈，优先问这六件事</h2>
       <ol class="questions">
-        <li><strong>角色：</strong>谁主要派单？台室值班人员与班组工单管理员如何分工？</li>
-        <li><strong>量级：</strong>日均、峰值与集中到达时段分别是多少？</li>
-        <li><strong>耗时：</strong>一条工单的阅读、判断、填写、提交各花多久？</li>
-        <li><strong>判断：</strong>会不会查历史工单或问同事？模糊工单现在怎么处理？</li>
-        <li><strong>闭环：</strong>提交后是否复核、退回、改派或交接？由谁执行？</li>
+        <li><strong>高峰：</strong>日均、峰值与集中到达时段分别是多少？积压通常从何时开始？</li>
+        <li><strong>阅读：</strong>一条工单读懂描述要多久？最难识别的是地点、问题类型还是其他信息？</li>
+        <li><strong>规则：</strong>地点到辖区、问题类型到责任人的规则是否成文？覆盖多少工单，由谁维护？</li>
+        <li><strong>兜底：</strong>规则未覆盖或有争议的工单，管理员怎样判断与协调？</li>
+        <li><strong>复核：</strong>谁复核、复核多少？最常见的退回或改派原因是什么？</li>
         <li><strong>系统：</strong>必填字段、登录方式、历史导出与自动化合规限制是什么？</li>
       </ol>
       <h3>最有帮助的补充材料</h3>
@@ -238,7 +238,7 @@
         <select id="stageSelect">
           <option value="0">发现与接单</option><option value="1">阅读与识别</option>
           <option value="2">判断归属</option><option value="3">填写与提交</option>
-          <option value="4">复核与追溯</option>
+          <option value="4">复核与改派</option>
         </select>
         <label for="noteInput">你的校正意见</label>
         <textarea id="noteInput" placeholder="例如：我们通常先在班组群里问一轮，再去系统里改派……"></textarea>
@@ -250,14 +250,14 @@
 
   <footer class="source">
     <span>内容来源：课题开题申报「业务场景」「现状与问题」「用户与客户」「问题与范围」；机会层来自「课题目标」「实施内容」。</span>
-    <span>品牌标志为第三方转录，待官方 VI 确认｜工作稿 v0.1</span>
+    <span>品牌标志为第三方转录，待官方 VI 确认｜工作稿 v0.2</span>
   </footer>
 </main>
 <script>
 (function(){
-  const stages=['发现与接单','阅读与识别','判断归属','填写与提交','复核与追溯'];
-  const feelings=['压力随积压上升','逐条阅读，持续消耗','最担心派错，经验难复用','重复操作带来疲劳','提交后仍担心追溯'];
-  const values=[58,42,22,30,40];
+  const stages=['发现与接单','阅读与识别','判断归属','填写与提交','复核与改派'];
+  const feelings=['积压袭来，压力陡增','逐条阅读，最耗时耗神','按规则匹配，担心判错','重复操作，仍然疲劳','担心退回，等待复核'];
+  const values=[38,22,36,45,48];
   const journey=document.getElementById('journey');
   document.querySelectorAll('.filter').forEach(btn=>{
     btn.addEventListener('click',()=>{
