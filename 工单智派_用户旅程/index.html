@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工单分派｜现状用户旅程地图</title>
+<style>
+  :root{
+    --ink:#14212B; --band:#0F2A3A; --blue:#0085D0; --blue-dark:#006A9F;
+    --paper:#FFFFFF; --page:#EDF1F4; --soft:#F4F7F9; --line:#D5DEE4;
+    --muted:#5D6B75; --amber:#966000; --amber-bg:#FFF5E3; --red:#A83D3D;
+    --red-bg:#FFF1F1; --teal:#08736D; --teal-bg:#EAF6F4;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
+  button,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .hero{background:var(--band);color:#fff;border-bottom:6px solid var(--blue)}
+  .hero-inner{max-width:1760px;margin:0 auto;padding:26px 32px;display:flex;align-items:center;gap:22px}
+  .brand-mark{width:50px;height:50px;flex:none;background:#fff;padding:4px}
+  .hero h1{margin:0;font-size:34px;line-height:1.25;letter-spacing:.5px}
+  .hero p{margin:7px 0 0;color:#C9E4F6;font-size:16px}
+  .version{margin-left:auto;text-align:right;flex:none;border-left:1px solid #416071;padding-left:22px}
+  .version strong{display:block;font-size:18px}
+  .version span{color:#C9E4F6;font-size:14px}
+  main{max-width:1760px;margin:0 auto;padding:24px 32px 40px}
+  .brief{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:16px;margin-bottom:18px}
+  .brief-block{background:var(--paper);border-top:4px solid var(--blue);padding:18px 20px;min-height:142px}
+  .brief-block.assumed{border-top-color:var(--amber)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--muted);margin-bottom:7px}
+  .brief-block h2{font-size:21px;margin:0 0 8px;line-height:1.4}
+  .brief-block p{margin:4px 0;color:var(--muted)}
+  .brief-block strong{color:var(--ink)}
+  .toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+  .toolbar-label{font-weight:700;margin-right:6px}
+  .filter{min-height:44px;border:1px solid #AABAC4;background:#fff;color:var(--ink);padding:8px 15px}
+  .filter:hover,.filter.active{border-color:var(--blue);background:#E8F3FB;color:#07547E}
+  .legend{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:11px;height:11px;display:inline-block;flex:none}
+  .dot.fact{background:var(--blue)} .dot.assume{background:var(--amber)}
+  .dot.pain{background:var(--red)} .dot.chance{background:var(--teal)}
+  .map-shell{overflow-x:auto;background:#fff;border:1px solid #BFCFD8;box-shadow:0 8px 24px rgba(20,33,43,.06)}
+  .journey{min-width:1380px;display:grid;grid-template-columns:174px repeat(5,minmax(230px,1fr));transition:opacity .2s}
+  .cell{padding:15px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;transition:opacity .2s,background .2s}
+  .cell:nth-child(6n){border-right:0}
+  .row-label{position:sticky;left:0;z-index:3;background:#E8EEF2;font-weight:700;border-right:2px solid #B8C8D2}
+  .row-label small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+  .stage{padding:0;background:var(--band);color:#fff;border-bottom:4px solid var(--blue);min-height:106px}
+  button.stage-button{width:100%;height:100%;min-height:106px;padding:16px 17px;text-align:left;color:#fff;background:transparent;border:0}
+  button.stage-button:hover,button.stage-button.active{background:#123E55}
+  .stage-kicker{display:block;color:#9FD5F2;font-size:13px;margin-bottom:5px}
+  .stage-name{display:block;font-size:22px;font-weight:700;line-height:1.35}
+  .stage-goal{display:block;color:#D6E9F4;font-size:14px;margin-top:6px;line-height:1.5}
+  .cell ul{margin:0;padding-left:1.15em}
+  .cell li+li{margin-top:6px}
+  .cell p{margin:0}
+  .cell p+p{margin-top:7px}
+  .assume{background:var(--amber-bg);box-shadow:inset 4px 0 0 var(--amber)}
+  .pain-cell{background:var(--red-bg);box-shadow:inset 4px 0 0 var(--red)}
+  .chance-cell{background:var(--teal-bg);box-shadow:inset 4px 0 0 var(--teal)}
+  .evidence-cell{color:#6B4B13;background:#FFFAF0}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;margin-right:6px;border:1px solid currentColor;vertical-align:1px}
+  .tag.amber{color:var(--amber)} .tag.red{color:var(--red)} .tag.teal{color:var(--teal)}
+  .emotion-wrap{grid-column:2/-1;padding:0;position:relative;height:224px;background:#FFFCF7;border-bottom:1px solid var(--line)}
+  #emotionCanvas{display:block;width:100%;height:224px}
+  #emotionTooltip{position:absolute;display:none;pointer-events:none;background:var(--band);color:#fff;padding:8px 11px;font-size:13px;max-width:230px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .journey[data-filter="fact"] .cell[data-kind]:not([data-kind="fact"]),
+  .journey[data-filter="assumption"] .cell[data-kind]:not([data-kind="assumption"]),
+  .journey[data-filter="pain"] .cell[data-kind]:not([data-kind="pain"]),
+  .journey[data-filter="chance"] .cell[data-kind]:not([data-kind="chance"]){opacity:.16}
+  .journey[data-filter="assumption"] .emotion-wrap{opacity:1}
+  .journey[data-filter="fact"] .emotion-wrap,.journey[data-filter="pain"] .emotion-wrap,.journey[data-filter="chance"] .emotion-wrap{opacity:.16}
+  .method-note{display:flex;gap:12px;align-items:flex-start;margin:14px 0 24px;padding:13px 16px;border-left:4px solid var(--amber);background:#FFF8EB;color:#694B16}
+  .method-note strong{flex:none}
+  .discussion{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:20px}
+  .panel{background:#fff;border-top:4px solid var(--band);padding:20px 22px}
+  .panel h2{margin:0 0 12px;font-size:23px}
+  .panel h3{margin:20px 0 8px;font-size:17px}
+  .questions{margin:0;padding-left:1.3em}
+  .questions li{margin:9px 0}
+  .questions strong{color:var(--blue-dark)}
+  .material-list{margin:0;padding-left:1.2em;color:var(--muted)}
+  .note-grid{display:grid;grid-template-columns:1fr;gap:10px}
+  .note-grid label{font-weight:700;font-size:14px}
+  select,textarea{width:100%;border:1px solid #AABAC4;background:#fff;color:var(--ink);padding:11px 12px}
+  select{min-height:44px}
+  textarea{min-height:138px;resize:vertical;line-height:1.6}
+  .save-note{min-height:44px;border:0;background:var(--blue-dark);color:#fff;font-weight:700;padding:10px 18px}
+  .save-note:hover{background:#07547E}
+  .sub-assume{margin-top:8px;color:#755414;font-size:14px}
+  .swipe-hint{display:none;margin:0 0 10px;padding:10px 12px;background:#FFF5E3;border-left:4px solid var(--amber);color:#694B16;font-size:14px}
+  #noteStatus{min-height:24px;color:var(--teal);font-size:14px;margin-top:8px}
+  .source{margin-top:22px;padding-top:14px;border-top:1px solid #C5D0D7;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:20px}
+  @media (max-width:900px){
+    .hero-inner{padding:22px 18px;align-items:flex-start;flex-wrap:wrap}
+    .hero h1{font-size:27px}.brand-mark{width:42px;height:42px}
+    .version{margin-left:0;border-left:0;padding-left:0;width:100%;text-align:left}
+    main{padding:18px 14px 30px}.brief{grid-template-columns:1fr}
+    .brief-block{min-height:0}.legend{margin-left:0;width:100%}
+    .discussion{grid-template-columns:1fr}.source{flex-direction:column;gap:5px}
+    .swipe-hint{display:block}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTQzLjg0OCAyOC4wMzljLTMuNzgyLTUuMTE3LTkuNDQxLTEwLjMzOC0xMC45OS0xMS42ODhDMzEuNzk0IDE1LjQxNiAzMC42NTIgMTUgMjkuNTg2IDE1cy0yLjEzMi40OTMtMy4wNDUgMS4yNzNhNy41IDcuNSAwIDAgMS0uNzM2LjY3NWMtMi4yMzMgMS45NDgtOS4xODcgOC40OTQtOS4zNjUgOC42NzVhMi44OCAyLjg4IDAgMCAxLTEuOTguODMxYy0uNjU5IDAtMS4zOTUtLjMzNy0yLjEzLTEuMDEyLS40ODMtLjQ5NC0yLjg2OS0yLjQ0Mi01LjY2LTUuNjM3YTg3IDg3IDAgMCAxLTMuMTIyLTMuNjg4cy0uMzMuNjc1LS40ODIgMS4wOSAwIC41OTguMDc2Ljc1NGMuOTE0IDEuMzUgNS4xNzcgNi41NDYgMTAuOTg5IDExLjY4OCAxLjA2Ni45MzUgMi4yMDggMS4zNTEgMy4yNzQgMS4zNTFzMi4xMzEtLjQ5NCAzLjA0NS0xLjI3M2MuMTUyLS4xNTYuNDgyLS40MTUuNzM2LS42NzUgMi4yMDgtMS45MjIgNi40NzEtNS44NyA4LjQ1LTcuODE4LjQwNy0uNDE2LjczNy0uNjc2LjkxNC0uODMxYTIuODggMi44OCAwIDAgMSAxLjk4LS44MzJjLjY2IDAgMS4zOTYuMzM4IDIuMTMyIDEuMDEzIDEuMjQzIDEuMDkxIDMuMjczIDMuMDEzIDUuNjU5IDUuNTMzYTg3IDg3IDAgMCAxIDMuMTIxIDMuNjg4cy4zMy0uNjc1LjQ4My0xLjE2OWMuMTc3LS4yNiAwLS40OTMtLjA3Ny0uNTk3IiBmaWxsPSIjOTVjMTIyIi8+PHBhdGggZD0iTTIxLjU3OCA5LjU2OEMxOS41OTggMTAuOTM5IDExLjU0OCAxOC4yNyAxMCAyMC4wNGMwIDAgMS4xNDMgMS4yMjEgMi43OTMgMi41NjguNDA2LjM5OS45OS4zMjQgMS4zOTYtLjE1IDMuMTIzLTMuMDY3IDkuNDQ2LTguNTUyIDEwLjI1OC05LjIgMi4zODctMi4wMiA1LjE4LTIuMTcgNy43MTktLjMyNUMzOC4zMzYgMTcuNDQ3IDQzLjgyIDI0LjYzIDQ0LjczNCAyNmMwIDAgLjE1Mi0uNjQ4LjI1NC0xLjIyMiAwIDAgLjA3Ni0uNTczLS4xNTItMS4wNDctNS44NC04LjIyOS0xMS45ODUtMTMuMzE1LTE0LjM3MS0xNC41ODctMi41NjUtMS4zNDYtNS43NjQtMS44NDUtOC44ODcuNDI0IiBmaWxsPSIjMGU4NGM3Ii8+PHBhdGggZD0iTTE1LjI2MyA1LjMwN0MxMS4zODMgOC40OTQgNi4zMDIgMTMuMjQ5IDUgMTQuNjRjMCAwIC45NzYgMS4yNCAyLjQyOCAyLjcwNi4zMjUuMjUzLjU3Ni4xNTIuOTAxLS4wNzYgMy44OC0zLjc2OCA4LjA4NS03LjY4OSAxMC41MTMtOS41ODYgNC4xMy0zLjE4NiA4LjkxMS0zLjUxNSAxMy42OTIuMjUzIDEuNzc4IDEuMzkxIDMuMzMgMi43ODIgNS41ODIgNS4xNkM0MS4wMiAxNi4yODQgNDIuODk3IDE4Ljk5IDQ1IDIyYzAgMCAwLS44MS0uMjUtMS44NzJhMS41IDEuNSAwIDAgMC0uMjUtLjczM2MtLjQwMS0uODEtMi4yNzktMy45OTYtNC45MzItNy4xMDctNS4yNTYtNi4yMjItOC41ODUtOC4wOTQtMTAuNzYzLTkuMjMyLTIuNzU0LTEuNDkyLTguMjYtMS45MjItMTMuNTQyIDIuMjVtMTAuMTg0IDMxLjE4QzI3LjQyMyAzNS4xMiAzNS40NTUgMjcuODA4IDM3IDI2LjA0MmMwIDAtMS4xNC0xLjIxOC0yLjc4Ny0yLjU2LS40MDUtLjM5OS0uOTg4LS4zMjQtMS4zOTMuMTQ4LTMuMTkyIDIuOTg0LTkuNTAxIDguNDU1LTEwLjMxMiA5LjA3Ny0yLjM4MSAyLjAxNC01LjE2OCAyLjE2My03LjcwMi4zMjNDOC42NSAyOC41MjkgMy4xNzggMjEuMzY4IDIuMjY2IDIwYzAgMC0uMTUyLjY0Ni0uMjU0IDEuMjE4IDAgMC0uMDc2LjU3Mi4xNTIgMS4wNDUgNS44MjcgOC4yMDYgMTEuOTU4IDEzLjI3OCAxNC4zNCAxNC41NDYgMi43MSAxLjQ0MyA1LjgyNyAxLjg0IDguOTQzLS4zMjMiIGZpbGw9IiMwZTg0YzciLz48cGF0aCBkPSJNMzEuNjkzIDQwLjY0YzMuODg3LTMuMTgyIDkuMDAzLTcuOTMgMTAuMzA3LTkuMzE4IDAgMC0uOTc4LTEuMjM3LTIuNDMzLTIuNzAxLS4zMjYtLjI1My0uNTc2LS4xNTItLjgwMi4wNzUtMy44ODcgMy43NjMtOC4xIDcuNjc2LTEwLjUzMyA5LjU0NS00LjEzOCAzLjE4MS04LjkyOCAzLjUxLTEzLjcxOC0uMjUzLTEuNzgtMS4zODgtMy4zMzUtMi43NzctNS41OTItNS4xNUM1Ljk2MiAyOS43MDUgNC4xMDcgMjcuMDA0IDIgMjRjMCAwIDAgLjczMi4yNSAxLjg2OS4wNzYuMTUxLjA3Ni40OC4yNTIuNzMyLjQuODA4IDIuMjgyIDMuOTkgNC45NCA3LjE5NiA1LjI2NyA2LjIxMSA4LjYwMiA4LjA4IDEwLjc4NCA5LjIxNiAyLjc1OCAxLjM4OSA4LjM1IDEuODY5IDEzLjQ2Ny0yLjM3MyIgZmlsbD0iIzBlODRjNyIvPjwvc3ZnPg==" alt="中国移动标志（第三方转录，待官方 VI 确认）">
+    <div>
+      <h1>今天，一张工单怎样被派出去</h1>
+      <p>中国移动湖南公司长沙分公司｜工单智派课题｜现状用户旅程地图</p>
+    </div>
+    <div class="version"><strong>工作稿 v0.1</strong><span>用于跟班访谈与共同校正</span></div>
+  </div>
+</header>
+<main>
+  <section class="brief" aria-label="旅程范围与角色">
+    <article class="brief-block">
+      <div class="eyebrow">场景与边界</div>
+      <h2>当班期间，在现有浏览器版工单系统内分派新到工单</h2>
+      <p><strong>起点：</strong>发现待分派工单</p>
+      <p><strong>终点：</strong>提交分派；之后是否复核、退回或改派待访谈</p>
+    </article>
+    <article class="brief-block assumed">
+      <div class="eyebrow">主角色｜待确认</div>
+      <h2>台室值班人员</h2>
+      <p><strong>次要角色：</strong>班组工单管理员</p>
+      <p>两者是同一操作人，还是分工协作，当前先按一条主旅程绘制。</p>
+    </article>
+    <article class="brief-block">
+      <div class="eyebrow">这张地图回答什么</div>
+      <h2>时间花在哪，判断难在哪，经验为何留不下来</h2>
+      <p>只还原现状。自动识别、规则推荐等未来方案单独放在“改进机会”层。</p>
+    </article>
+  </section>
+
+  <div class="toolbar" aria-label="地图内容筛选">
+    <span class="toolbar-label">聚焦图层</span>
+    <button class="filter active" data-filter="all">全部</button>
+    <button class="filter" data-filter="fact">材料明确</button>
+    <button class="filter" data-filter="assumption">待访谈假设</button>
+    <button class="filter" data-filter="pain">现状痛点</button>
+    <button class="filter" data-filter="chance">改进机会</button>
+    <div class="legend" aria-label="图例">
+      <span><i class="dot fact"></i>材料明确</span><span><i class="dot assume"></i>待访谈</span>
+      <span><i class="dot pain"></i>痛点</span><span><i class="dot chance"></i>未来机会</span>
+    </div>
+  </div>
+
+  <p class="swipe-hint">地图是五阶段横向画布：在地图区域左右滑动查看完整内容，点击阶段可写讨论备注。</p>
+  <div class="map-shell" role="region" aria-label="用户旅程地图，可横向滚动" tabindex="0">
+    <div class="journey" id="journey" data-filter="all">
+      <div class="cell row-label">旅程阶段<small>点击阶段可写讨论备注</small></div>
+      <div class="cell stage"><button class="stage-button" data-stage="0"><span class="stage-kicker">发现</span><span class="stage-name">发现与接单</span><span class="stage-goal">知道哪些新工单需要我派</span></button></div>
+      <div class="cell stage"><button class="stage-button" data-stage="1"><span class="stage-kicker">理解</span><span class="stage-name">阅读与识别</span><span class="stage-goal">读懂描述，提取分派线索</span></button></div>
+      <div class="cell stage"><button class="stage-button" data-stage="2"><span class="stage-kicker">决策</span><span class="stage-name">判断归属</span><span class="stage-goal">选对责任专业与责任人</span></button></div>
+      <div class="cell stage"><button class="stage-button" data-stage="3"><span class="stage-kicker">执行</span><span class="stage-name">填写与提交</span><span class="stage-goal">准确填完字段并完成派单</span></button></div>
+      <div class="cell stage"><button class="stage-button" data-stage="4"><span class="stage-kicker">闭环</span><span class="stage-name">复核与追溯</span><span class="stage-goal">确认结果，并能解释分派依据</span></button></div>
+
+      <div class="cell row-label">关键行为<small>用户实际做什么</small></div>
+      <div class="cell" data-kind="fact"><ul><li>登录并查看待分派列表</li><li>面对每日新到工单，逐条处理</li></ul></div>
+      <div class="cell" data-kind="fact"><ul><li>逐条打开工单详情</li><li>阅读描述，识别专业、系统、责任人等线索</li></ul></div>
+      <div class="cell" data-kind="fact"><ul><li>根据个人经验判断归属专业、系统与责任人</li><li>对同类工单作出口径选择</li></ul></div>
+      <div class="cell" data-kind="fact"><ul><li>手工填写派单字段</li><li>在浏览器页面逐条提交</li></ul></div>
+      <div class="cell assume" data-kind="assumption"><p><span class="tag amber">待访谈</span>提交前可能自查，提交后可能查看结果；是否复核、退回、改派尚不明确。</p></div>
+
+      <div class="cell row-label">触点与协作<small>在哪里、借助什么</small></div>
+      <div class="cell" data-kind="fact"><p>浏览器工单系统</p><p class="sub-assume"><span class="tag amber">待访谈</span>待分派列表名称待截图确认</p></div>
+      <div class="cell" data-kind="fact"><p>工单详情及描述内容</p><p class="sub-assume"><span class="tag amber">待访谈</span>具体页面结构待截图确认</p></div>
+      <div class="cell assume" data-kind="assumption"><p><span class="tag amber">待访谈</span>个人经验之外，是否查询历史工单、询问同事或查看班组约定？</p></div>
+      <div class="cell" data-kind="fact"><p>派单字段与提交操作</p><p class="sub-assume"><span class="tag amber">待访谈</span>必填字段、校验规则待确认</p></div>
+      <div class="cell assume" data-kind="assumption"><p><span class="tag amber">待访谈</span>提交结果、已分派列表、退回或改派入口是否存在？</p></div>
+
+      <div class="cell row-label">想法与疑问<small>全部为定性假设</small></div>
+      <div class="cell assume" data-kind="assumption"><p>“现在积了多少？哪些更急？高峰会不会继续来？”</p></div>
+      <div class="cell assume" data-kind="assumption"><p>“这段描述指哪个系统？属于哪类故障？”</p></div>
+      <div class="cell assume" data-kind="assumption"><p>“上次类似的工单派给谁？我会不会派错？”</p></div>
+      <div class="cell assume" data-kind="assumption"><p>“字段有没有填错？同样的动作还要重复多少次？”</p></div>
+      <div class="cell assume" data-kind="assumption"><p>“为什么这样派？被退回或追问时怎么解释？”</p></div>
+
+      <div class="cell row-label">情绪曲线<small>工作假设，不是调研数据</small></div>
+      <div class="cell emotion-wrap" data-kind="assumption">
+        <canvas id="emotionCanvas" aria-label="假设情绪曲线：发现工单后压力上升，判断归属时跌至谷底，填写提交略有缓解，复核追溯仍有担忧"></canvas>
+        <div id="emotionTooltip"></div>
+      </div>
+
+      <div class="cell row-label">现状痛点<small>立项材料明确</small></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">瓶颈</span>工单集中到达时，分派成为处理链条瓶颈。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">耗时</span>逐条阅读描述、判断并填写，单条耗时较长。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">口径</span>同类工单不同人结果不一致；依据无法复现，新人上手慢，历史经验未沉淀。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">重复</span>逐条打开、填写、提交，机械重复且占用大量人力。</p></div>
+      <div class="cell pain-cell" data-kind="pain"><p><span class="tag red">追溯</span>判断依据散落在个人经验中，事后无法复现、难以追溯。</p></div>
+
+      <div class="cell row-label">改进机会<small>来自课题目标，不代表现状</small></div>
+      <div class="cell chance-cell" data-kind="chance"><p><span class="tag teal">未来</span>自动识别新工单，形成待复核队列。</p></div>
+      <div class="cell chance-cell" data-kind="chance"><p><span class="tag teal">未来</span>用大模型辅助字段抽取、聚类与工单识别。</p></div>
+      <div class="cell chance-cell" data-kind="chance"><p><span class="tag teal">未来</span>从历史工单学出规则库，给出分派建议与置信度；低置信度转人工。</p></div>
+      <div class="cell chance-cell" data-kind="chance"><p><span class="tag teal">未来</span>浏览器自动化预填并提交，人工转为批量复核。</p></div>
+      <div class="cell chance-cell" data-kind="chance"><p><span class="tag teal">未来</span>保留命中规则与依据，支持复核改派和错误样本反哺。</p></div>
+
+      <div class="cell row-label">证据缺口<small>下一步要拿什么</small></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>日均与峰值工单量、集中到达时段、当前投入人力。</p></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>单条阅读耗时、典型工单描述、信息缺失的常见情形。</p></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>是否查历史或问同事、模糊工单比例、新人与熟手差异。</p></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>必填字段、单条填写耗时、页面结构、登录与自动化合规。</p></div>
+      <div class="cell evidence-cell" data-kind="assumption"><p>是否复核、退回、改派、交接；历史记录能否完整导出。</p></div>
+    </div>
+  </div>
+
+  <div class="method-note"><strong>读图提醒</strong><span>蓝色内容可由立项材料直接支撑；琥珀色是为了讨论而提出的工作假设；情绪曲线尤其不能当作调研结论。红色是现状痛点，青色是未来机会，两者不要混读。</span></div>
+
+  <section class="discussion" aria-label="访谈与讨论区">
+    <article class="panel">
+      <h2>下一轮访谈，优先问这六件事</h2>
+      <ol class="questions">
+        <li><strong>角色：</strong>谁主要派单？台室值班人员与班组工单管理员如何分工？</li>
+        <li><strong>量级：</strong>日均、峰值与集中到达时段分别是多少？</li>
+        <li><strong>耗时：</strong>一条工单的阅读、判断、填写、提交各花多久？</li>
+        <li><strong>判断：</strong>会不会查历史工单或问同事？模糊工单现在怎么处理？</li>
+        <li><strong>闭环：</strong>提交后是否复核、退回、改派或交接？由谁执行？</li>
+        <li><strong>系统：</strong>必填字段、登录方式、历史导出与自动化合规限制是什么？</li>
+      </ol>
+      <h3>最有帮助的补充材料</h3>
+      <ul class="material-list">
+        <li>脱敏后的待分派列表、工单详情、派单表单与提交结果截图</li>
+        <li>3–5 条不同类型的脱敏工单，以及最终人工分派结果</li>
+        <li>一次 15–30 分钟跟班观察，或一段脱敏屏幕录制</li>
+      </ul>
+    </article>
+    <article class="panel">
+      <h2>阶段讨论备注</h2>
+      <p>选择阶段，写下“哪里不符合实际”。备注只保存在本机浏览器，不会上传。</p>
+      <div class="note-grid">
+        <label for="stageSelect">讨论阶段</label>
+        <select id="stageSelect">
+          <option value="0">发现与接单</option><option value="1">阅读与识别</option>
+          <option value="2">判断归属</option><option value="3">填写与提交</option>
+          <option value="4">复核与追溯</option>
+        </select>
+        <label for="noteInput">你的校正意见</label>
+        <textarea id="noteInput" placeholder="例如：我们通常先在班组群里问一轮，再去系统里改派……"></textarea>
+        <button class="save-note" id="saveNote">保存这条备注</button>
+        <div id="noteStatus" role="status" aria-live="polite"></div>
+      </div>
+    </article>
+  </section>
+
+  <footer class="source">
+    <span>内容来源：课题开题申报「业务场景」「现状与问题」「用户与客户」「问题与范围」；机会层来自「课题目标」「实施内容」。</span>
+    <span>品牌标志为第三方转录，待官方 VI 确认｜工作稿 v0.1</span>
+  </footer>
+</main>
+<script>
+(function(){
+  const stages=['发现与接单','阅读与识别','判断归属','填写与提交','复核与追溯'];
+  const feelings=['压力随积压上升','逐条阅读，持续消耗','最担心派错，经验难复用','重复操作带来疲劳','提交后仍担心追溯'];
+  const values=[58,42,22,30,40];
+  const journey=document.getElementById('journey');
+  document.querySelectorAll('.filter').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active'); journey.dataset.filter=btn.dataset.filter;
+    });
+  });
+
+  const select=document.getElementById('stageSelect');
+  const note=document.getElementById('noteInput');
+  const status=document.getElementById('noteStatus');
+  function loadNote(){
+    note.value=localStorage.getItem('journey-note-'+select.value)||'';
+    status.textContent='';
+    document.querySelectorAll('.stage-button').forEach(b=>b.classList.toggle('active',b.dataset.stage===select.value));
+  }
+  select.addEventListener('change',loadNote);
+  document.querySelectorAll('.stage-button').forEach(btn=>btn.addEventListener('click',()=>{select.value=btn.dataset.stage;loadNote();}));
+  document.getElementById('saveNote').addEventListener('click',()=>{
+    localStorage.setItem('journey-note-'+select.value,note.value.trim());
+    status.textContent='已保存「'+stages[select.value]+'」的本机备注。';
+  });
+  loadNote();
+
+  const canvas=document.getElementById('emotionCanvas');
+  const tooltip=document.getElementById('emotionTooltip');
+  const ctx=canvas.getContext('2d');
+  let points=[];
+  function draw(){
+    const rect=canvas.getBoundingClientRect();
+    const dpr=window.devicePixelRatio||1;
+    canvas.width=Math.round(rect.width*dpr); canvas.height=Math.round(rect.height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    const w=rect.width,h=rect.height,top=20,chartH=104;
+    ctx.clearRect(0,0,w,h);
+    ctx.font='13px "Microsoft YaHei",sans-serif';
+    ctx.textAlign='center';
+    [0,50,100].forEach(v=>{
+      const y=top+(100-v)/100*chartH;
+      ctx.strokeStyle=v===50?'#C7B98F':'#E7DDC4';ctx.lineWidth=1;ctx.setLineDash(v===50?[5,5]:[]);
+      ctx.beginPath();ctx.moveTo(12,y);ctx.lineTo(w-12,y);ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    points=values.map((v,i)=>({x:(i+.5)*w/5,y:top+(100-v)/100*chartH}));
+    const path=()=>{
+      ctx.beginPath();ctx.moveTo(points[0].x,points[0].y);
+      for(let i=1;i<points.length;i++){
+        const p=points[i-1],q=points[i],mx=(p.x+q.x)/2;
+        ctx.bezierCurveTo(mx,p.y,mx,q.y,q.x,q.y);
+      }
+    };
+    path();ctx.lineTo(points[4].x,top+chartH);ctx.lineTo(points[0].x,top+chartH);ctx.closePath();
+    ctx.fillStyle='rgba(150,96,0,.08)';ctx.fill();
+    path();ctx.strokeStyle='#966000';ctx.lineWidth=3;ctx.setLineDash([8,5]);ctx.stroke();ctx.setLineDash([]);
+    points.forEach((p,i)=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,7,0,Math.PI*2);ctx.fillStyle='#FFF';ctx.fill();
+      ctx.lineWidth=3;ctx.strokeStyle='#966000';ctx.stroke();
+      ctx.fillStyle='#6B4B16';ctx.font='14px "Microsoft YaHei",sans-serif';ctx.fillText(feelings[i],p.x,158);
+      ctx.fillStyle='#14212B';ctx.font='bold 15px "Microsoft YaHei",sans-serif';ctx.fillText(stages[i],p.x,188);
+      ctx.fillStyle='#966000';ctx.font='12px "Microsoft YaHei",sans-serif';ctx.fillText('待访谈',p.x,209);
+    });
+  }
+  function nearest(event){
+    const r=canvas.getBoundingClientRect(),x=event.clientX-r.left,y=event.clientY-r.top;
+    let best=-1,dist=28;
+    points.forEach((p,i)=>{const d=Math.hypot(p.x-x,p.y-y);if(d<dist){dist=d;best=i;}});
+    return best;
+  }
+  canvas.addEventListener('mousemove',e=>{
+    const i=nearest(e);
+    if(i<0){tooltip.style.display='none';canvas.style.cursor='default';return;}
+    canvas.style.cursor='pointer';tooltip.style.display='block';
+    tooltip.innerHTML='<strong>'+stages[i]+'</strong><br>'+feelings[i]+'<br>定性假设，待访谈校正';
+    const wrap=canvas.parentElement.getBoundingClientRect();
+    tooltip.style.left=Math.min(points[i].x+12,wrap.width-240)+'px';
+    tooltip.style.top=Math.max(8,points[i].y-62)+'px';
+  });
+  canvas.addEventListener('mouseleave',()=>tooltip.style.display='none');
+  canvas.addEventListener('click',e=>{const i=nearest(e);if(i>=0){select.value=String(i);loadNote();}});
+  new ResizeObserver(draw).observe(canvas); draw();
+})();
+</script>
+</body>
+</html>

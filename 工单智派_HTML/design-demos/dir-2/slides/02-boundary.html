@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>边界 · 客户与用户 · 工单智派</title>
+<style>
+  :root{
+    --paper:#F4EFE4; --ink:#1C1A17; --sub:#5C564D; --faint:#6A6356; --cinnabar:#B23A2E;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+    --kai:"KaiTi","STKaiti","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);position:relative}
+  .head{position:absolute;left:150px;top:80px;width:1670px;border-top:2px solid var(--ink);padding-top:14px;
+    display:flex;justify-content:space-between;font-family:var(--sans);font-size:18px;letter-spacing:3px;color:var(--sub)}
+  .gutter{position:absolute;left:1286px;top:150px;width:190px;height:720px;
+    background:linear-gradient(90deg,rgba(60,50,35,0) 0%,rgba(60,50,35,.17) 50%,rgba(60,50,35,0) 100%)}
+  .main{position:absolute;left:150px;top:166px;width:1120px}
+  h1{font-size:84px;font-weight:900;line-height:1.3;letter-spacing:2px}
+  h1 span{display:block;font-size:46px;letter-spacing:0;margin-top:10px}
+  h1 small{display:block;font-family:var(--sans);font-size:24px;font-weight:400;letter-spacing:6px;color:var(--sub);margin-bottom:18px}
+  .prob{margin-top:30px;font-size:28px;line-height:1.9;color:var(--sub);text-align:justify}
+  .prob b{color:var(--ink);font-weight:900}
+  .pair{margin-top:30px;border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr}
+  .pair section{padding:30px 40px 0 0}
+  .pair section+section{border-left:1px solid var(--faint);padding-left:44px}
+  .pair h2{font-family:var(--sans);font-size:22px;letter-spacing:5px;color:var(--sub);font-weight:700;margin-bottom:16px}
+  .pair p{font-size:28px;line-height:1.8}
+  .pair p b{font-weight:900}
+  /* 旁注栏 */
+  .marg{position:absolute;left:1500px;top:176px;width:340px;font-family:var(--sans);font-size:24px;line-height:1.55;line-height:1.75;color:var(--sub)}
+  .marg dl+dl{margin-top:40px}
+  .marg dt{font-weight:700;color:var(--ink);margin-bottom:8px;font-size:26px}
+  .marg dd.no{font-size:16px;letter-spacing:2px;margin-bottom:8px}
+  .marg dd{margin:0}
+  .red{font-family:var(--kai);font-size:26px;line-height:1.7;color:var(--cinnabar);margin-top:34px;border-top:2px solid var(--cinnabar);padding-top:16px}
+  .cap{position:absolute;left:150px;bottom:72px;font-family:var(--sans);font-size:18px;letter-spacing:3px;color:var(--faint)}
+</style>
+</head>
+<body>
+<div class="head"><span>课题开题申报</span><span>问题与范围、用户与客户</span></div>
+
+<div class="main">
+  <h1><small>边界</small>只做识别、填单、提交<span>不碰工单处理、审批流转和原系统改造</span></h1>
+  <p class="prob"><b>要解决的问题：</b>每日系统工单量大，人工分派耗时且口径不一，历史派单经验没有沉淀成可复用的规则。</p>
+  <div class="pair">
+    <section>
+      <h2>范围内</h2>
+      <p>现有浏览器版工单系统的<b>新到工单自动分派</b>：识别内容、填写责任人与专业、提交。不改原系统、不新增接口。</p>
+    </section>
+    <section>
+      <h2>范围外</h2>
+      <p>工单实际处理、审批流转、原系统改造。<b>低置信度工单一律转人工</b>，不误派。</p>
+    </section>
+  </div>
+</div>
+
+<div class="gutter"></div>
+<div class="marg">
+  <dl><dt>用户</dt><dd class="no">旁注一</dd><dd>承担工单分派的台室值班人员、班组工单管理员。</dd></dl>
+  <dl><dt>客户</dt><dd class="no">旁注二</dd><dd>工单归口管理部门，以及各责任专业。</dd></dl>
+  <p class="red">朱批：待核实——工单量级与单条耗时；历史记录能否完整导出；系统页面结构；登录方式与自动化合规。</p>
+</div>
+<p class="cap">工单智派 SmartDispatch</p>
+</body>
+</html>

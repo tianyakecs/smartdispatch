@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>边界与客户用户 · 工单智派</title>
+<style>
+  :root{
+    --paper:#1B262E; --ink:#F3F0E8; --blue:#3AA2EA; --grey:#B4BDC3; --rule:#4C5A63;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);position:relative}
+  .head{position:absolute;left:120px;top:60px;width:1680px}
+  .kick{font-size:22px;letter-spacing:4px;color:var(--grey);font-weight:700}
+  h1{font-size:64px;font-weight:700;line-height:1.2;margin-top:10px}
+  h1 em{font-style:normal}
+  .diagram{position:absolute;left:140px;top:250px;width:1640px;height:470px}
+  svg text{font-family:var(--sans)}
+  .lb{font-size:26px;fill:var(--ink);font-weight:700}
+  .lb-g{font-size:26px;fill:var(--grey)}
+  .sm{font-size:24px;fill:var(--grey)}
+  .tagw{font-size:24px;font-weight:700;fill:#1B262E}
+  .step{font-size:40px;font-weight:700;fill:var(--ink)}
+  .band{position:absolute;left:120px;top:770px;width:1680px;border-top:3px solid var(--ink);padding-top:26px;display:flex}
+  .cell{flex:1;display:flex;align-items:flex-start;gap:22px}
+  .cell+.cell{border-left:2px solid var(--rule);padding-left:48px}
+  .k{font-size:22px;letter-spacing:3px;color:var(--grey);font-weight:700;margin-bottom:8px}
+  .v{font-size:32px;font-weight:700;line-height:1.4}
+  .v2{font-size:26px;line-height:1.55}
+  .src{position:absolute;right:120px;bottom:40px;font-size:24px;color:var(--grey)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="t-out" viewBox="0 0 54 68">
+    <path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="t-fill" viewBox="0 0 54 68">
+    <path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="currentColor"/>
+    <path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="#1B262E" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="fig" viewBox="0 0 40 46">
+    <circle cx="20" cy="10" r="8.5" fill="currentColor"/>
+    <path d="M4 46v-6c0-9 7-15 16-15s16 6 16 15v6z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="head">
+  <p class="kick">边界与客户用户</p>
+  <h1>只做新到工单的<em>识别、填单、提交</em>，其余三件事都不碰</h1>
+</div>
+
+<div class="diagram">
+  <svg viewBox="0 0 1640 470" width="1640" height="470">
+    <!-- 范围内：实线框 -->
+    <rect x="0" y="24" width="1110" height="400" fill="#22303A" stroke="#F3F0E8" stroke-width="4"/>
+    <rect x="0" y="24" width="150" height="46" fill="#F3F0E8"/>
+    <text x="75" y="56" text-anchor="middle" class="tagw">范围内</text>
+
+    <!-- 新到工单：一叠 -->
+    <g color="#F3F0E8">
+      <use href="#t-out" x="36" y="100" width="66" height="84" opacity=".35"/>
+      <use href="#t-out" x="44" y="108" width="66" height="84" opacity=".6"/>
+      <use href="#t-out" x="52" y="116" width="66" height="84"/>
+    </g>
+    <polygon points="138,168 188,168 188,160 214,175 188,190 188,182 138,182" fill="#F3F0E8"/>
+
+    <!-- 识别 -->
+    <rect x="236" y="118" width="190" height="114" rx="10" fill="none" stroke="#F3F0E8" stroke-width="3"/>
+    <text x="331" y="190" text-anchor="middle" class="step">识别</text>
+    <polygon points="448,168 498,168 498,160 524,175 498,190 498,182 448,182" fill="#F3F0E8"/>
+
+    <!-- 填单 -->
+    <rect x="546" y="118" width="190" height="114" rx="10" fill="none" stroke="#F3F0E8" stroke-width="3"/>
+    <text x="641" y="190" text-anchor="middle" class="step">填单</text>
+    <polygon points="758,168 808,168 808,160 834,175 808,190 808,182 758,182" fill="#F3F0E8"/>
+
+    <!-- 提交 -->
+    <rect x="856" y="118" width="190" height="114" rx="10" fill="#F3F0E8"/>
+    <text x="951" y="190" text-anchor="middle" class="step" style="fill:#1B262E">提交</text>
+
+    <!-- 到达责任人：一张蓝票 + 人 -->
+    <g color="#3AA2EA">
+      <use href="#t-fill" x="1038" y="88" width="50" height="64"/>
+      <use href="#fig" x="1040" y="162" width="46" height="53"/>
+    </g>
+
+    <!-- 第二行说明 -->
+    <text x="331" y="292" text-anchor="middle" class="sm">按历史派单规律</text>
+    <text x="331" y="326" text-anchor="middle" class="sm">给出建议与置信度</text>
+    <text x="641" y="292" text-anchor="middle" class="sm">低置信度转人工</text>
+    <text x="641" y="326" text-anchor="middle" class="sm">不误派</text>
+    <text x="951" y="292" text-anchor="middle" class="sm">在原浏览器版</text>
+    <text x="951" y="326" text-anchor="middle" class="sm">工单系统内完成</text>
+    <text x="60" y="300" class="lb-g">新到工单</text>
+    <text x="20" y="376" class="lb-g">每条都留下命中的规则与分派依据，可追溯</text>
+
+    <!-- 范围外：三个灰票，划掉 -->
+    <text x="1176" y="58" class="lb-g" font-weight="700">范围外</text>
+    <g color="#87939B">
+      <use href="#t-out" x="1176" y="86" width="66" height="84"/>
+      <use href="#t-out" x="1176" y="198" width="66" height="84"/>
+      <use href="#t-out" x="1176" y="310" width="66" height="84"/>
+    </g>
+    <line x1="1166" y1="98" x2="1252" y2="158" stroke="#87939B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1166" y1="210" x2="1252" y2="270" stroke="#87939B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="1166" y1="322" x2="1252" y2="382" stroke="#87939B" stroke-width="4" stroke-linecap="round"/>
+    <text x="1266" y="140" class="lb-g">工单实际处理</text>
+    <text x="1266" y="252" class="lb-g">审批流转</text>
+    <text x="1266" y="364" class="lb-g">改造原系统、新增接口</text>
+  </svg>
+</div>
+
+<div class="band">
+  <div class="cell">
+    <svg width="106" height="68" viewBox="0 0 106 68" color="#F3F0E8">
+      <use href="#fig" x="0" y="0" width="56" height="66"/><use href="#fig" x="50" y="0" width="56" height="66"/>
+    </svg>
+    <div><p class="k">用户</p><p class="v">台室值班人员<br>班组工单管理员</p></div>
+  </div>
+  <div class="cell">
+    <svg width="106" height="68" viewBox="0 0 106 68" color="#3AA2EA">
+      <use href="#fig" x="0" y="0" width="56" height="66"/><use href="#fig" x="50" y="0" width="56" height="66"/>
+    </svg>
+    <div><p class="k">客户</p><p class="v">工单归口管理部门<br>各责任专业</p></div>
+  </div>
+  <div class="cell">
+    <div><p class="k">要解决的问题</p><p class="v2">工单量大，人工分派耗时且口径不一，<br>历史派单经验没有沉淀成可复用的规则。</p></div>
+  </div>
+</div>
+<p class="src">来源：课题开题申报「问题与范围」「用户与客户」</p>
+</body>
+</html>

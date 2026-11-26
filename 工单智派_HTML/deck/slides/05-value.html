@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>价值 · 工单智派</title>
+<style>
+  :root{
+    --bg:#FFFFFF; --ink:#141A20; --band:#0F2A3A; --blue:#0085D0; --b2:#66B8E6; --b3:#C9E4F6; --b4:#E8F3FB;
+    --g:#B5BEC6; --gd:#6B7680;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);position:relative}
+  .band{position:absolute;left:0;top:0;width:1920px;height:136px;background:var(--band);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 120px}
+  .say{font-size:42px;font-weight:700;line-height:1.25}
+  .meta{font-size:20px;color:var(--b3);letter-spacing:2px;margin-left:40px;white-space:nowrap}
+  .chart{position:absolute;left:120px;top:176px;width:1680px;height:680px}
+  svg text{font-family:var(--sans)}
+  .sw{font-size:32px;fill:#fff;font-weight:700}
+  .sd{font-size:26px;fill:var(--b3)}
+  .nt{font-size:26px;fill:var(--gd)}
+  .pt{font-size:40px;font-weight:700;fill:var(--ink)}
+  .pd{font-size:28px;fill:var(--ink)}
+  .wk{font-size:28px;fill:#fff}
+  .wb{font-size:26px;fill:var(--b3)}
+  .src{position:absolute;left:120px;bottom:44px;width:1680px;text-align:right;font-size:24px;color:var(--gd)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tk-f" viewBox="0 0 54 68"><path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="currentColor"/><path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="band"><p class="say">一次工具建设，换来长期的分派效率与质量提升</p><p class="meta">价值</p></header>
+
+<div class="chart">
+<svg viewBox="0 0 1680 680" width="1680" height="680">
+  <defs>
+    <polygon id="arw" points="392,59 428,59 428,51 452,65 428,79 428,71 392,71" fill="#0085D0"/>
+  </defs>
+
+  <!-- 流程链 -->
+  <rect x="40" y="0" width="340" height="130" fill="#0085D0"/>
+  <text x="210" y="58" text-anchor="middle" class="sw">历史学习</text>
+  <text x="210" y="104" text-anchor="middle" class="sd">从已闭环工单学出规律</text>
+  <use href="#arw"/>
+
+  <rect x="460" y="0" width="340" height="130" fill="#0085D0"/>
+  <text x="630" y="58" text-anchor="middle" class="sw">规则固化</text>
+  <text x="630" y="104" text-anchor="middle" class="sd">规则库可检查、可维护</text>
+  <use href="#arw" x="420"/>
+
+  <rect x="880" y="0" width="340" height="130" fill="#0085D0"/>
+  <text x="1050" y="58" text-anchor="middle" class="sw">浏览器自动执行</text>
+  <text x="1050" y="104" text-anchor="middle" class="sd">不改原系统完成提交</text>
+  <use href="#arw" x="840"/>
+
+  <rect x="1300" y="0" width="340" height="130" fill="#0F2A3A"/>
+  <text x="1470" y="58" text-anchor="middle" class="sw">人工复核兜底</text>
+  <text x="1470" y="104" text-anchor="middle" class="sd">低置信度转人工</text>
+
+  <!-- 回流 -->
+  <path d="M1470 130V190H630V150" fill="none" stroke="#6B7680" stroke-width="3"/>
+  <polygon points="620,152 630,134 640,152" fill="#6B7680"/>
+  <text x="1050" y="182" text-anchor="middle" class="nt">错误样本反哺，规则持续迭代</text>
+
+  <!-- 三根柱 -->
+  <rect x="0" y="230" width="534" height="350" fill="#E8F3FB"/>
+  <g color="#0085D0"><use href="#tk-f" x="28" y="258" width="60" height="76"/></g>
+  <text x="108" y="312" class="pt">压缩耗时</text>
+  <text x="28" y="392" class="pd">单批分派由小时级降至分钟级</text>
+  <text x="28" y="440" class="pd">人力从逐条操作中释放</text>
+  <text x="28" y="488" class="pd">高峰时分派不再成瓶颈</text>
+
+  <rect x="573" y="230" width="534" height="350" fill="#E8F3FB"/>
+  <g color="#0085D0"><use href="#tk-f" x="601" y="282" width="50" height="64"/><use href="#tk-f" x="641" y="262" width="50" height="64"/></g>
+  <text x="713" y="312" class="pt">统一口径</text>
+  <text x="601" y="392" class="pd">同类工单分派结果一致</text>
+  <text x="601" y="440" class="pd">判断依据可复现、可追溯</text>
+  <text x="601" y="488" class="pd">不依赖某个人的经验</text>
+
+  <rect x="1146" y="230" width="534" height="350" fill="#E8F3FB"/>
+  <g fill="#0085D0">
+    <rect x="1174" y="308" width="72" height="14" rx="4"/>
+    <rect x="1182" y="288" width="56" height="14" rx="4"/>
+    <rect x="1174" y="268" width="72" height="14" rx="4"/>
+  </g>
+  <text x="1272" y="312" class="pt">沉淀经验</text>
+  <text x="1174" y="392" class="pd">历史派单变成规则与知识库</text>
+  <text x="1174" y="440" class="pd">新人也能达到熟练人员水平</text>
+  <text x="1174" y="488" class="pd">规则可持续迭代、人工维护</text>
+
+  <!-- 底座 -->
+  <rect x="0" y="580" width="1680" height="100" fill="#0F2A3A"/>
+  <text x="28" y="640" class="wk">这些成果成为后续工单智能调度、根因分析的数据与规则基础</text>
+  <text x="1652" y="640" text-anchor="end" class="wb">前提：不改造原系统、不新增接口</text>
+</svg>
+</div>
+<p class="src">来源：课题开题申报「预期价值」「课题目标」</p>
+</body>
+</html>

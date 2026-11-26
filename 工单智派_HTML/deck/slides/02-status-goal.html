@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>现状与目标 · 工单智派</title>
+<style>
+  :root{
+    --bg:#FFFFFF; --ink:#141A20; --band:#0F2A3A; --blue:#0085D0; --b2:#66B8E6; --b3:#C9E4F6; --b4:#E8F3FB;
+    --g:#B5BEC6; --gd:#6B7680;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);position:relative}
+  .band{position:absolute;left:0;top:0;width:1920px;height:136px;background:var(--band);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 120px}
+  .say{font-size:42px;font-weight:700;line-height:1.25}
+  .meta{font-size:20px;color:var(--b3);letter-spacing:2px;margin-left:40px;white-space:nowrap}
+  .chart{position:absolute;left:120px;top:176px;width:1680px;height:700px}
+  svg text{font-family:var(--sans)}
+  .ln{font-size:34px;font-weight:700;fill:var(--ink)}
+  .ln2{font-size:34px;font-weight:700;fill:var(--blue)}
+  .th{font-size:30px;fill:var(--gd);font-weight:400}
+  .tt{font-size:36px;font-weight:700;fill:var(--ink)}
+  .sd{font-size:28px;fill:var(--gd)}
+  .src{position:absolute;left:120px;bottom:44px;width:1680px;text-align:right;font-size:24px;color:var(--gd)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tk-o" viewBox="0 0 54 68"><path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="tk-f" viewBox="0 0 54 68"><path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="currentColor"/><path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="band"><p class="say">四个痛点对四个目标：逐条分派变批量复核，小时级压到分钟级</p><p class="meta">现状与目标</p></header>
+
+<div class="chart">
+<svg viewBox="0 0 1680 700" width="1680" height="700">
+  <defs>
+    <g id="row-left">
+      <rect x="0" y="0" width="800" height="150" fill="#F1F3F5"/>
+      <g color="#6B7680"><use href="#tk-o" x="28" y="42" width="52" height="66"/></g>
+    </g>
+    <g id="row-right">
+      <rect x="880" y="0" width="800" height="150" fill="#E8F3FB"/>
+      <g color="#0085D0"><use href="#tk-f" x="908" y="42" width="52" height="66"/></g>
+    </g>
+    <polygon id="ar" points="812,69 846,69 846,61 874,75 846,89 846,81 812,81" fill="#0085D0"/>
+  </defs>
+
+  <text x="0" y="34" class="ln">现状 <tspan class="th">人工逐条分派</tspan></text>
+  <text x="880" y="34" class="ln2">目标 <tspan class="th">工具自动分派，人工批量复核</tspan></text>
+
+  <!-- 1 -->
+  <use href="#row-left" y="64"/><use href="#row-right" y="64"/><use href="#ar" y="64"/>
+  <text x="108" y="126" class="tt">分派耗时，高峰成瓶颈</text>
+  <text x="108" y="180" class="sd">逐条阅读、判断、填写，集中到达时堵住处理链</text>
+  <text x="988" y="126" class="tt">提速：单批耗时由小时级压到分钟级</text>
+  <text x="988" y="180" class="sd">新到工单自动识别并预填，人工只做批量复核</text>
+
+  <!-- 2 -->
+  <use href="#row-left" y="226"/><use href="#row-right" y="226"/><use href="#ar" y="226"/>
+  <text x="108" y="288" class="tt">口径依赖个人经验</text>
+  <text x="108" y="342" class="sd">同类工单不同人派法不一，事后难以复现和追溯</text>
+  <text x="988" y="288" class="tt">统一口径</text>
+  <text x="988" y="342" class="sd">由历史工单学出规则库，结果一致、可复现、可追溯</text>
+
+  <!-- 3 -->
+  <use href="#row-left" y="388"/><use href="#row-right" y="388"/><use href="#ar" y="388"/>
+  <text x="108" y="450" class="tt">历史派单经验未沉淀</text>
+  <text x="108" y="504" class="sd">已闭环工单的派单决策沉睡在系统里，反复判断</text>
+  <text x="988" y="450" class="tt">沉淀经验</text>
+  <text x="988" y="504" class="sd">历史决策变成规则与知识库，新人达到熟练人员水平</text>
+
+  <!-- 4 -->
+  <use href="#row-left" y="550"/><use href="#row-right" y="550"/><use href="#ar" y="550"/>
+  <text x="108" y="612" class="tt">页面操作机械重复</text>
+  <text x="108" y="666" class="sd">浏览器里逐条打开、填写、提交，机械重复</text>
+  <text x="988" y="612" class="tt">不改原系统</text>
+  <text x="988" y="666" class="sd">在现有系统内自动闭环，不改造、不新增接口</text>
+</svg>
+</div>
+<p class="src">来源：课题开题申报「现状与问题」「课题目标」。每日工单量级与单条耗时原文标注待核实</p>
+</body>
+</html>

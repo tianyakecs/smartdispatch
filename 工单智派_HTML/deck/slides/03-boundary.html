@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>边界与客户用户 · 工单智派</title>
+<style>
+  :root{
+    --bg:#FFFFFF; --ink:#141A20; --band:#0F2A3A; --blue:#0085D0; --b2:#66B8E6; --b3:#C9E4F6; --b4:#E8F3FB;
+    --g:#B5BEC6; --gd:#6B7680;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);position:relative}
+  .band{position:absolute;left:0;top:0;width:1920px;height:136px;background:var(--band);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 120px}
+  .say{font-size:42px;font-weight:700;line-height:1.25}
+  .meta{font-size:20px;color:var(--b3);letter-spacing:2px;margin-left:40px;white-space:nowrap}
+  .diagram{position:absolute;left:120px;top:196px;width:1680px;height:500px}
+  svg text{font-family:var(--sans)}
+  .sw{font-size:22px;fill:#fff;font-weight:700}
+  .st{font-size:38px;fill:#fff;font-weight:700}
+  .sd{font-size:24px;fill:var(--gd)}
+  .nd{font-size:24px;fill:var(--gd)}
+  .gh{font-size:22px;fill:var(--gd);font-weight:700}
+  .cards{position:absolute;left:120px;top:736px;width:1680px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .card{background:var(--b4);border-top:6px solid var(--blue);padding:26px 34px;display:flex;gap:26px;align-items:center}
+  .card.g{background:#F1F3F5;border-top-color:var(--g)}
+  .k{font-size:22px;letter-spacing:3px;color:var(--gd);font-weight:700;margin-bottom:8px}
+  .v{font-size:34px;font-weight:700;line-height:1.35}
+  .src{position:absolute;left:120px;bottom:44px;width:1680px;text-align:right;font-size:24px;color:var(--gd)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tk-o" viewBox="0 0 54 68"><path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="fg" viewBox="0 0 40 46"><circle cx="20" cy="10" r="8.5" fill="currentColor"/><path d="M4 46v-6c0-9 7-15 16-15s16 6 16 15v6z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="band"><p class="say">只做新到工单的识别、填单、提交；处理、审批、改造原系统都不在范围内</p><p class="meta">边界与客户用户</p></header>
+
+<div class="diagram">
+<svg viewBox="0 0 1680 500" width="1680" height="500">
+  <!-- 范围内 -->
+  <rect x="0" y="0" width="1130" height="420" fill="none" stroke="#0085D0" stroke-width="4"/>
+  <rect x="0" y="0" width="150" height="44" fill="#0085D0"/>
+  <text x="75" y="30" text-anchor="middle" class="sw">范围内</text>
+
+  <g color="#141A20"><use href="#tk-o" x="48" y="120" width="72" height="92"/></g>
+  <text x="84" y="250" text-anchor="middle" class="sd">新到工单</text>
+  <polygon points="146,166 200,166 200,158 220,172 200,186 200,178 146,178" fill="#0085D0"/>
+
+  <rect x="240" y="104" width="210" height="136" fill="#0085D0"/>
+  <text x="345" y="186" text-anchor="middle" class="st">识别</text>
+  <polygon points="466,166 520,166 520,158 540,172 520,186 520,178 466,178" fill="#0085D0"/>
+  <rect x="560" y="104" width="210" height="136" fill="#0085D0"/>
+  <text x="665" y="186" text-anchor="middle" class="st">填单</text>
+  <polygon points="786,166 840,166 840,158 860,172 840,186 840,178 786,178" fill="#0085D0"/>
+  <rect x="880" y="104" width="210" height="136" fill="#0085D0"/>
+  <text x="985" y="186" text-anchor="middle" class="st">提交</text>
+
+  <text x="345" y="284" text-anchor="middle" class="sd">按历史派单规律</text>
+  <text x="345" y="314" text-anchor="middle" class="sd">给出建议与置信度</text>
+  <text x="665" y="284" text-anchor="middle" class="sd">低置信度转人工</text>
+  <text x="665" y="314" text-anchor="middle" class="sd">不误派</text>
+  <text x="985" y="284" text-anchor="middle" class="sd">在原浏览器版</text>
+  <text x="985" y="314" text-anchor="middle" class="sd">工单系统内完成</text>
+  <text x="48" y="384" class="sd">不改原系统、不新增接口；每条工单保留命中的规则与分派依据</text>
+
+  <!-- 范围外 -->
+  <text x="1210" y="30" class="gh">范围外</text>
+  <rect x="1210" y="56" width="470" height="92" fill="none" stroke="#B5BEC6" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <rect x="1210" y="184" width="470" height="92" fill="none" stroke="#B5BEC6" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <rect x="1210" y="312" width="470" height="92" fill="none" stroke="#B5BEC6" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <line x1="1246" y1="88" x2="1272" y2="114" stroke="#6B7680" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1272" y1="88" x2="1246" y2="114" stroke="#6B7680" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1246" y1="216" x2="1272" y2="242" stroke="#6B7680" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1272" y1="216" x2="1246" y2="242" stroke="#6B7680" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1246" y1="344" x2="1272" y2="370" stroke="#6B7680" stroke-width="4" stroke-linecap="round"/>
+  <line x1="1272" y1="344" x2="1246" y2="370" stroke="#6B7680" stroke-width="4" stroke-linecap="round"/>
+  <text x="1300" y="113" class="nd">工单实际处理</text>
+  <text x="1300" y="241" class="nd">审批流转</text>
+  <text x="1300" y="369" class="nd">改造原系统、新增接口</text>
+</svg>
+</div>
+
+<div class="cards">
+  <div class="card">
+    <svg width="116" height="72" viewBox="0 0 116 72" color="#0085D0"><use href="#fg" x="0" y="0" width="58" height="66"/><use href="#fg" x="54" y="0" width="58" height="66"/></svg>
+    <div><p class="k">用户</p><p class="v">台室值班人员、班组工单管理员</p></div>
+  </div>
+  <div class="card">
+    <svg width="116" height="72" viewBox="0 0 116 72" color="#0F2A3A"><use href="#fg" x="0" y="0" width="58" height="66"/><use href="#fg" x="54" y="0" width="58" height="66"/></svg>
+    <div><p class="k">客户</p><p class="v">工单归口管理部门、各责任专业</p></div>
+  </div>
+</div>
+<p class="src">来源：课题开题申报「问题与范围」「用户与客户」</p>
+</body>
+</html>

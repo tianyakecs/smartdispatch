@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>封面 · 工单智派</title>
+<style>
+  :root{
+    --bg:#FFFFFF; --ink:#141A20; --band:#0F2A3A; --blue:#0085D0; --b2:#66B8E6; --b3:#C9E4F6; --b4:#E8F3FB;
+    --g:#B5BEC6; --gd:#6B7680;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    --num:"Bahnschrift","Segoe UI",var(--sans);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);position:relative}
+  .band{position:absolute;left:0;top:0;width:1920px;height:136px;background:var(--band);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 120px}
+  .say{font-size:46px;font-weight:700;line-height:1.25}
+  .meta{font-size:20px;color:var(--b3);letter-spacing:2px}
+  .title{position:absolute;left:120px;top:196px;width:640px}
+  h1{font-size:136px;font-weight:900;line-height:1.1;letter-spacing:4px}
+  .en{font-family:var(--num);font-size:44px;font-weight:700;color:var(--blue);margin-top:2px}
+  .sub{font-size:30px;line-height:1.6;color:var(--gd);margin-top:22px}
+  .flow{margin-top:44px;font-size:26px;line-height:2;color:#141A20;border-left:5px solid #0085D0;padding-left:24px}
+  .chart{position:absolute;left:800px;top:226px;width:1012px;height:704px}
+  svg text{font-family:var(--sans)}
+  .ln{font-size:30px;font-weight:700;fill:var(--ink)}
+  .ln2{font-size:30px;font-weight:700;fill:var(--blue)}
+  .sn{font-size:26px;fill:var(--gd)}
+  .st{font-size:28px;fill:var(--ink)}
+  .sw{font-size:28px;fill:#fff;font-weight:700}
+  .sd{font-size:24px;fill:var(--gd)}
+  .note{font-size:24px;fill:var(--gd)}
+  .src{position:absolute;left:120px;bottom:48px;font-size:24px;color:var(--gd);width:1680px;text-align:right}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="tk-o" viewBox="0 0 54 68"><path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="tk-f" viewBox="0 0 54 68"><path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="currentColor"/><path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="fg" viewBox="0 0 40 46"><circle cx="20" cy="10" r="8.5" fill="currentColor"/><path d="M4 46v-6c0-9 7-15 16-15s16 6 16 15v6z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="band"><p class="say">每日工单靠人逐条分派，这个课题让它自动完成</p><p class="meta">课题开题申报</p></header>
+<div class="title">
+  <h1>工单智派</h1>
+  <p class="en">SmartDispatch</p>
+  <p class="sub">基于历史派单学习的浏览器工单自动分派工具</p>
+  <p class="flow">历史学习<br>规则固化<br>浏览器自动执行<br>人工复核兜底</p>
+</div>
+
+<div class="chart">
+<svg viewBox="0 0 920 640" width="1012" height="704">
+  <!-- 现在 -->
+  <text x="0" y="24" class="ln">现在 <tspan fill="#6B7680" font-weight="400">人工逐条，单批小时级</tspan></text>
+  <g color="#6B7680"><use href="#tk-o" x="0" y="56" width="50" height="64"/></g>
+  <polygon points="64,88 100,88 100,82 118,92 100,102 100,96 64,96" fill="#B5BEC6"/>
+  <g color="#6B7680">
+    <rect x="130" y="48" width="176" height="84" rx="6" fill="none" stroke="#B5BEC6" stroke-width="2"/>
+    <rect x="330" y="48" width="176" height="84" rx="6" fill="none" stroke="#B5BEC6" stroke-width="2"/>
+    <rect x="530" y="48" width="176" height="84" rx="6" fill="none" stroke="#B5BEC6" stroke-width="2"/>
+    <rect x="730" y="48" width="176" height="84" rx="6" fill="none" stroke="#B5BEC6" stroke-width="2"/>
+    <use href="#fg" x="150" y="66" width="32" height="37"/><use href="#fg" x="350" y="66" width="32" height="37"/>
+    <use href="#fg" x="550" y="66" width="32" height="37"/><use href="#fg" x="750" y="66" width="32" height="37"/>
+  </g>
+  <text x="194" y="102" class="sn">阅读</text><text x="394" y="102" class="sn">判断</text>
+  <text x="594" y="102" class="sn">填写</text><text x="794" y="102" class="sn">提交</text>
+  <polygon points="312,88 322,88 322,82 330,92 322,102 322,96 312,96" fill="#B5BEC6"/>
+  <polygon points="512,88 522,88 522,82 530,92 522,102 522,96 512,96" fill="#B5BEC6"/>
+  <polygon points="712,88 722,88 722,82 730,92 722,102 722,96 712,96" fill="#B5BEC6"/>
+  <text x="0" y="168" class="sd">每一步都是人：同类工单不同人分派结果不一致，依据难复现</text>
+
+  <line x1="0" y1="226" x2="920" y2="226" stroke="#E3E7EB" stroke-width="2"/>
+
+  <!-- 目标 -->
+  <text x="0" y="288" class="ln2">目标 <tspan fill="#6B7680" font-weight="400">工具自动分派，人工批量复核，单批分钟级</tspan></text>
+  <g color="#0085D0"><use href="#tk-o" x="0" y="320" width="50" height="64"/></g>
+  <polygon points="64,352 100,352 100,346 118,356 100,366 100,360 64,360" fill="#0085D0"/>
+  <rect x="130" y="312" width="176" height="84" rx="6" fill="#0085D0"/>
+  <rect x="330" y="312" width="176" height="84" rx="6" fill="#0085D0"/>
+  <rect x="530" y="312" width="176" height="84" rx="6" fill="#0085D0"/>
+  <text x="218" y="364" text-anchor="middle" class="sw">识别</text>
+  <text x="418" y="364" text-anchor="middle" class="sw">填单</text>
+  <text x="618" y="364" text-anchor="middle" class="sw">提交</text>
+  <polygon points="312,352 322,352 322,346 330,356 322,366 322,360 312,360" fill="#fff"/>
+  <polygon points="512,352 522,352 522,346 530,356 522,366 522,360 512,360" fill="#fff"/>
+  <polygon points="712,352 748,352 748,346 766,356 748,366 748,360 712,360" fill="#0085D0"/>
+  <g color="#0085D0"><use href="#tk-f" x="776" y="318" width="50" height="64"/></g>
+  <g color="#0F2A3A"><use href="#fg" x="778" y="386" width="44" height="50"/></g>
+
+  <!-- 括线：人工只做批量复核 -->
+  <path d="M130 424v16h576v-16" fill="none" stroke="#0F2A3A" stroke-width="3"/>
+  <text x="418" y="486" text-anchor="middle" class="note" fill="#141A20">人工只做批量复核，低置信度工单转人工，不误派</text>
+  <text x="0" y="548" class="note">从已闭环的历史工单里学出派单规则，同类工单结果一致、可复现、可追溯</text>
+  <text x="0" y="590" class="note">不改原系统，不新增接口</text>
+</svg>
+</div>
+<p class="src">来源：课题开题申报「业务场景」「课题目标」。耗时为申报目标值，工单量级待核实</p>
+</body>
+</html>

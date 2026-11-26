@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>封面 · 工单智派</title>
+<style>
+  :root{
+    --paper:#1B262E; --ink:#F3F0E8; --blue:#3AA2EA; --grey:#B4BDC3; --rule:#4C5A63;
+    --sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+    --num:"Bahnschrift","Segoe UI",var(--sans);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);position:relative}
+  .left{position:absolute;left:140px;top:150px;width:860px}
+  .meta{font-size:22px;letter-spacing:4px;color:var(--grey)}
+  h1{font-size:176px;font-weight:700;line-height:1.05;letter-spacing:10px;margin-top:96px}
+  .en{font-family:var(--num);font-size:52px;font-weight:700;color:var(--blue);letter-spacing:2px;margin-top:6px}
+  .bar{width:240px;height:6px;background:var(--ink);margin:56px 0 44px}
+  .sub{font-size:38px;line-height:1.5;font-weight:700}
+  .tag{font-size:30px;line-height:1.6;color:var(--grey);margin-top:22px}
+  .foot{position:absolute;left:140px;bottom:88px;font-size:22px;letter-spacing:4px;color:var(--grey)}
+  .chart{position:absolute;left:1000px;top:88px;width:820px;height:900px}
+  svg text{font-family:var(--sans)}
+  .lb{font-size:24px;fill:var(--ink)}
+  .lb-g{font-size:24px;fill:var(--grey)}
+  .h{font-size:30px;font-weight:700;fill:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="t-out" viewBox="0 0 54 68">
+    <path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="t-fill" viewBox="0 0 54 68">
+    <path d="M2 2h50v58l-5-4-5 4-5-4-5 4-5-4-5 4-5-4-5 4-5-4z" fill="currentColor"/>
+    <path d="M12 18h30M12 30h22M12 42h26" fill="none" stroke="#1B262E" stroke-width="2.6" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="fig" viewBox="0 0 40 46">
+    <circle cx="20" cy="10" r="8.5" fill="currentColor"/>
+    <path d="M4 46v-6c0-9 7-15 16-15s16 6 16 15v6z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div class="left">
+  <span class="meta">课题开题申报</span>
+  <h1>工单智派</h1>
+  <p class="en">SmartDispatch</p>
+  <div class="bar"></div>
+  <p class="sub">基于历史派单学习的<br>浏览器工单自动分派工具</p>
+  <p class="tag">让工具接管重复派单，人只做复核与兜底</p>
+</div>
+<p class="foot">业务场景：台室 / 班组日常系统工单处置</p>
+
+<div class="chart">
+  <svg viewBox="0 0 820 900" width="820" height="900">
+    <g color="#F3F0E8"><use href="#t-out" x="0" y="10" width="27" height="34"/></g>
+    <text x="38" y="34" class="lb-g">待分派</text>
+    <g color="#3AA2EA"><use href="#t-fill" x="150" y="10" width="27" height="34"/></g>
+    <text x="188" y="34" class="lb-g">已分派</text>
+
+    <!-- 现在：一堆票进一个人 -->
+    <text x="0" y="104" class="h">现在：人工逐条分派</text>
+    <g color="#F3F0E8"><g id="g-out"></g></g>
+    <polygon points="330,234 400,234 400,222 440,248 400,274 400,262 330,262" fill="#F3F0E8"/>
+    <g color="#F3F0E8" transform="translate(486 166) scale(3.4)"><use href="#fig" width="40" height="46"/></g>
+    <text x="480" y="400" class="lb-g">一名值班人员</text>
+    <text x="480" y="432" class="lb-g">阅读、判断、填写、提交</text>
+
+    <line x1="0" y1="490" x2="820" y2="490" stroke="#4C5A63" stroke-width="2"/>
+
+    <!-- 目标：票分流到责任人 -->
+    <text x="0" y="554" class="h">目标：按历史规律自动分派</text>
+    <g color="#3AA2EA"><g id="g-fill"></g></g>
+    <polygon points="330,684 400,684 400,672 440,698 400,724 400,712 330,712" fill="#3AA2EA"/>
+    <g color="#3AA2EA">
+      <g transform="translate(486 606) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(574 606) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(662 606) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(750 606) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(486 700) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(574 700) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(662 700) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+      <g transform="translate(750 700) scale(1.7)"><use href="#fig" width="40" height="46"/></g>
+    </g>
+    <text x="480" y="850" class="lb">自动分派到专业与责任人</text>
+    <text x="480" y="882" class="lb-g">人工只做批量复核与异常兜底</text>
+  </svg>
+</div>
+
+<script>
+  // 4 列 × 3 行，间距 16
+  (function(){
+    const W=54,H=68,G=16;
+    const mk=(id,y0,color,fill)=>{const g=document.getElementById(id);let s='';
+      for(let r=0;r<3;r++)for(let c=0;c<4;c++){s+=`<use href="#${fill?'t-fill':'t-out'}" x="${c*(W+G)}" y="${y0+r*(H+G)}" width="${W}" height="${H}"/>`}
+      g.innerHTML=s;};
+    mk('g-out',130,'#F3F0E8',false);
+    mk('g-fill',580,'#3AA2EA',true);
+  })();
+</script>
+</body>
+</html>

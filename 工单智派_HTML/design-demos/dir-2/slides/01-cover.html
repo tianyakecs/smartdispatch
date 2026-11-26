@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>封面 · 工单智派</title>
+<style>
+  :root{
+    --paper:#F4EFE4; --ink:#1C1A17; --sub:#5C564D; --faint:#6A6356; --cinnabar:#B23A2E;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+    --sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+    --kai:"KaiTi","STKaiti","Noto Serif SC",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1920px;height:1080px;overflow:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--serif);position:relative}
+  /* 订口：一道渐变 */
+  .gutter{position:absolute;left:952px;top:0;width:96px;height:1080px;
+    background:linear-gradient(90deg,rgba(60,50,35,0) 0%,rgba(60,50,35,.16) 48%,rgba(60,50,35,0) 100%)}
+  /* 左页 */
+  .big{position:absolute;left:150px;top:88px;font-family:var(--kai);font-size:300px;line-height:1;color:var(--cinnabar)}
+  .dash{position:absolute;left:158px;top:430px;width:64px;height:5px;background:var(--ink)}
+  h1{position:absolute;left:150px;top:474px;font-size:132px;font-weight:900;line-height:1.18;letter-spacing:6px}
+  .sub{position:absolute;left:156px;top:650px;width:700px;font-size:32px;line-height:1.7;color:var(--sub)}
+  .en{position:absolute;left:158px;top:756px;font-family:var(--sans);font-size:22px;letter-spacing:5px;color:var(--faint)}
+  .cap{position:absolute;left:150px;bottom:76px;font-family:var(--sans);font-size:18px;letter-spacing:3px;color:var(--faint)}
+  /* 右页书眉 */
+  .head{position:absolute;left:1100px;top:86px;width:740px;border-top:2px solid var(--ink);padding-top:14px;
+    display:flex;justify-content:space-between;font-family:var(--sans);font-size:18px;letter-spacing:3px;color:var(--sub)}
+  /* 右页版心 */
+  .body{position:absolute;left:1100px;top:170px;width:400px;font-size:31px;line-height:2.1;text-align:justify}
+  .body p{text-indent:2em}
+  .body p+p{margin-top:1.2em}
+  .body strong{font-weight:900}
+  /* 旁注栏（约 18%） */
+  .marg{position:absolute;left:1540px;top:170px;width:300px;font-family:var(--sans);font-size:24px;line-height:1.6;line-height:1.75;color:var(--sub)}
+  .marg dl+dl{margin-top:34px}
+  .marg dt{font-weight:700;color:var(--ink);margin-bottom:6px}
+  .marg dd{margin:0}
+</style>
+</head>
+<body>
+<div class="gutter"></div>
+
+<div class="big">派</div>
+<div class="dash"></div>
+<h1>工单智派</h1>
+<p class="sub">基于历史派单学习的<br>浏览器工单自动分派工具</p>
+<p class="en">SMARTDISPATCH　课题开题申报</p>
+<p class="cap">面向承担日常系统工单处置的台室与班组</p>
+
+<div class="head"><span>课题开题申报</span><span>开题</span></div>
+<div class="body">
+  <p>每日新到工单量大，过去靠人逐条阅读、判断归属、手工填写；现在由工具<strong>自动识别工单内容</strong>，按历史派单规律分派到对应专业与责任人。</p>
+  <p>全程在现有浏览器版工单系统内完成<strong>识别、填单、提交</strong>。人不再逐条分派，只做复核与异常兜底。</p>
+</div>
+<div class="marg">
+  <dl><dt>目标</dt><dd>单批分派由小时级压缩到分钟级；同类工单分派结果一致、可复现、可追溯。</dd></dl>
+  <dl><dt>边界</dt><dd>只做新到工单的自动分派；不碰工单处理、审批流转和原系统改造。</dd></dl>
+</div>
+</body>
+</html>
